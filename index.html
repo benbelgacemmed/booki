@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <style>
+      img {
+        object-fit: contain;
+      }
+      .text:hover {
+        color: blue !important;
+        border-top: 3px solid blue;
+      }
+      input {
+        border-left: none !important;
+        border-right: none !important;
+        border-radius: 0 !important;
+      }
+      span {
+        border-radius: 5px 0 0 5px !important;
+      }
+      /* ---------- Filtres ---------- */
+      .filtre-pill {
+        border-color: #f2f2f2 !important;
+        height: 50px;
+      }
+      .filtre-icon {
+        width: 46px;
+        height: 46px;
+        margin-left: -1px;
+        color: #0065fc;
+        background-color: #deebff;
+      }
+      .filtre-pill:hover .filtre-text {
+        color: #0065fc;
+      }
+      .filtre-pill:hover .filtre-icon {
+        color: #fff;
+        background-color: #0065fc;
+      }
+      .fa-info {
+        width: 22px;
+        height: 22px;
+        padding: 9px;
+      }
+      .first-div {
+        width: 65% !important;
+        margin-right: 10px !important;
+      }
+      .card {
+        transition: all 0.1s ease;
+      }
+      .card:hover {
+        transform: scale(1.06);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      }
+    </style>
+    <title>Booki</title>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-white px-0 mb-4">
+      <div class="container">
+        <a class="navbar-brand" href="#"
+          ><img src="./img/Booki.png" width="120px" height="50px" alt="booki"
+        /></a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#menu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link text-dark text" href="#">Hébergements</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-dark text" href="#">Activités</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <!-- H1 et P  -->
+    <div class="container">
+      <h1 class="fw-bold fs-2">
+        Trouvez votre hébergement pour des vacances de rêve
+      </h1>
+      <p class="mt-0 mb-1">En plein centre-ville ou en pleine nature</p>
+      <div class="btn-group p-2 mt-3">
+        <span class="p-2 bg-light fw-bold border"
+          ><i class="fa-solid fa-location-dot"></i
+        ></span>
+        <input
+          type="text"
+          class="form-control fw-bold"
+          value="Marseille, France "
+        />
+        <button class="btn btn-primary">Rechercher</button>
+      </div>
+
+      <!-- Filtres -->
+      <section
+        class="d-flex flex-column flex-md-row flex-md-wrap align-items-start align-items-md-center gap-3 mb-4 mt-3"
+      >
+        <h2 class="h4 mb-0 me-md-2">Filtres</h2>
+
+        <a
+          href="#"
+          class="filtre-pill d-inline-flex align-items-center rounded-pill border border-2 text-dark text-decoration-none"
+        >
+          <span
+            class="filtre-icon d-flex align-items-center justify-content-center rounded-circle"
+            ><i class="fa-solid fa-money-bill-wave"></i
+          ></span>
+          <span class="filtre-text px-3">Économique</span>
+        </a>
+        <a
+          href="#"
+          class="filtre-pill d-inline-flex align-items-center rounded-pill border border-2 text-dark text-decoration-none"
+        >
+          <span
+            class="filtre-icon d-flex align-items-center justify-content-center rounded-circle"
+            ><i class="fa-solid fa-child-reaching"></i
+          ></span>
+          <span class="filtre-text px-3">Familial</span>
+        </a>
+        <a
+          href="#"
+          class="filtre-pill d-inline-flex align-items-center rounded-pill border border-2 text-dark text-decoration-none"
+        >
+          <span
+            class="filtre-icon d-flex align-items-center justify-content-center rounded-circle"
+            ><i class="fa-solid fa-heart"></i
+          ></span>
+          <span class="filtre-text px-3">Romantique</span>
+        </a>
+        <a
+          href="#"
+          class="filtre-pill d-inline-flex align-items-center rounded-pill border border-2 text-dark text-decoration-none"
+        >
+          <span
+            class="filtre-icon d-flex align-items-center justify-content-center rounded-circle"
+            ><i class="fa-solid fa-dog"></i
+          ></span>
+          <span class="filtre-text px-3">Animaux autorisés</span>
+        </a>
+      </section>
+      <div class="d-flex align-items-center">
+        <span
+          class="info-icon d-flex align-items-center justify-content-center rounded-circle border border-2 me-2"
+        >
+          <i class="fa-solid fa-info fa-xs text-primary"></i>
+        </span>
+        <p class="mb-0">
+          Plus de 500 logements sont disponibles dans cette ville
+        </p>
+      </div>
+    </div>
+    <!-- Hébergements à Marseille and Les plus populaires -->
+    <div class="container d-flex">
+      <div class="row">
+        <div class="col-8 bg-light rounded first-div">
+          <div class="container my-3">
+            <h4 class="h4">Hébergements à Marseille</h4>
+          </div>
+          <div class="row">
+            <div class="col-4 mb-4">
+              <div class="card">
+                <img
+                  class="card-img-top"
+                  src="./img/marcus-loke-WQJvWU_HZFo-unsplash.jpg"
+                  alt=""
+                />
+                <h5 class="card-title mt-3 ms-2 mb-1">Auberge La Cannebière</h5>
+                <p class="card-text mt-2 ms-2 mb-1">Nuit à partir de 25 €</p>
+                <div class="mb-3 ms-2">
+                  <i class="fa-solid fa-star text-primary"></i>
+                  <i class="fa-solid fa-star text-primary"></i>
+                  <i class="fa-solid fa-star text-primary"></i>
+                  <i class="fa-solid fa-star text-primary"></i>
+                  <i class="fa-solid fa-star star-off"></i>
+                </div>
+              </div>
+            </div>
+            <div class="col-4 mb-4">
+              <div class="card">
+                <img
+                  class="card-img-top"
+                  src="./img/marcus-loke-WQJvWU_HZFo-unsplash.jpg"
+                  alt=""
+                />
+                <h5 class="card-title mt-3 ms-2 mb-1">Auberge La Cannebière</h5>
+                <p class="card-text mt-2 ms-2 mb-1">Nuit à partir de 25 €</p>
+                <div class="mb-3 ms-2">
+                  <i class="fa-solid fa-star text-primary"></i>
+                  <i class="fa-solid fa-star text-primary"></i>
+                  <i class="fa-solid fa-star text-primary"></i>
+                  <i class="fa-solid fa-star text-primary"></i>
+                  <i class="fa-solid fa-star star-off"></i>
+                </div>
+              </div>
+            </div>
+            <div class="col-4 mb-4">
+              <div class="card">
+                <img
+                  class="card-img-top"
+                  src="./img/marcus-loke-WQJvWU_HZFo-unsplash.jpg"
+                  alt=""
+                />
+                <h5 class="card-title mt-3 ms-2 mb-1">Auberge La Cannebière</h5>
+                <p class="card-text mt-2 ms-2 mb-1">Nuit à partir de 25 €</p>
+                <div class="mb-3 ms-2">
+                  <i class="fa-solid fa-star text-primary"></i>
+                  <i class="fa-solid fa-star text-primary"></i>
+                  <i class="fa-solid fa-star text-primary"></i>
+                  <i class="fa-solid fa-star text-primary"></i>
+                  <i class="fa-solid fa-star star-off"></i>
+                </div>
+              </div>
+            </div>
+            <div class="col-4 mb-4">
+              <div class="card">
+                <img
+                  class="card-img-top"
+                  src="./img/marcus-loke-WQJvWU_HZFo-unsplash.jpg"
+                  alt=""
+                />
+                <h5 class="card-title mt-3 ms-2 mb-1">Auberge La Cannebière</h5>
+                <p class="card-text mt-2 ms-2 mb-1">Nuit à partir de 25 €</p>
+                <div class="mb-3 ms-2">
+                  <i class="fa-solid fa-star text-primary"></i>
+                  <i class="fa-solid fa-star text-primary"></i>
+                  <i class="fa-solid fa-star text-primary"></i>
+                  <i class="fa-solid fa-star text-primary"></i>
+                  <i class="fa-solid fa-star star-off"></i>
+                </div>
+              </div>
+            </div>
+            <div class="col-4 mb-4">
+              <div class="card">
+                <img
+                  class="card-img-top"
+                  src="./img/marcus-loke-WQJvWU_HZFo-unsplash.jpg"
+                  alt=""
+                />
+                <h5 class="card-title mt-3 ms-2 mb-1">Auberge La Cannebière</h5>
+                <p class="card-text mt-2 ms-2 mb-1">Nuit à partir de 25 €</p>
+                <div class="mb-3 ms-2">
+                  <i class="fa-solid fa-star text-primary"></i>
+                  <i class="fa-solid fa-star text-primary"></i>
+                  <i class="fa-solid fa-star text-primary"></i>
+                  <i class="fa-solid fa-star text-primary"></i>
+                  <i class="fa-solid fa-star star-off"></i>
+                </div>
+              </div>
+            </div>
+            <div class="col-4 mb-4">
+              <div class="card">
+                <img
+                  class="card-img-top"
+                  src="./img/marcus-loke-WQJvWU_HZFo-unsplash.jpg"
+                  alt=""
+                />
+                <h5 class="card-title mt-3 ms-2 mb-1">Auberge La Cannebière</h5>
+                <p class="card-text mt-2 ms-2 mb-1">Nuit à partir de 25 €</p>
+                <div class="mb-3 ms-2">
+                  <i class="fa-solid fa-star text-primary"></i>
+                  <i class="fa-solid fa-star text-primary"></i>
+                  <i class="fa-solid fa-star text-primary"></i>
+                  <i class="fa-solid fa-star text-primary"></i>
+                  <i class="fa-solid fa-star star-off"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="container">
+            <h4 class="h4 my-3">Afficher Plus</h4>
+          </div>
+        </div>
+        <div class="col-4 bg-light rounded">
+          <!-- <div class="row"> -->
+          <div class="col-12">
+            <div class="container my-3 d-flex">
+              <h4 class="h4">Les plus populaires</h4>
+              <i class="fa-solid fa-chart-line fa-lg ms-auto mt-3"></i>
+            </div>
+            <div class="card mb-3">
+              <div class="row g-0">
+                <div class="col-5">
+                  <img
+                    class="img-pop"
+                    src="./img/marcus-loke-WQJvWU_HZFo-unsplash.jpg"
+                    alt=""
+                    style="
+                      width: 100%;
+                      height: 100%;
+                      max-width: 124px;
+                      object-fit: cover;
+                    "
+                  />
+                </div>
+                <div class="col-7">
+                  <div class="card-body">
+                    <h5 class="card-title mt-2 ms-1 mb-1">
+                      Auberge La Cannebière
+                    </h5>
+                    <p class="card-text mt-2 ms-1 mb-1">
+                      Nuit à partir de 25 €
+                    </p>
+                    <div class="mb-3 ms-2">
+                      <i class="fa-solid fa-star text-primary"></i>
+                      <i class="fa-solid fa-star text-primary"></i>
+                      <i class="fa-solid fa-star text-primary"></i>
+                      <i class="fa-solid fa-star text-primary"></i>
+                      <i class="fa-solid fa-star star-off"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card mb-3">
+              <div class="row g-0">
+                <div class="col-5">
+                  <img
+                    class="img-pop"
+                    src="./img/marcus-loke-WQJvWU_HZFo-unsplash.jpg"
+                    alt=""
+                    style="
+                      width: 100%;
+                      height: 100%;
+                      max-width: 124px;
+                      object-fit: cover;
+                    "
+                  />
+                </div>
+                <div class="col-7">
+                  <div class="card-body">
+                    <h5 class="card-title mt-2 ms-1 mb-1">
+                      Auberge La Cannebière
+                    </h5>
+                    <p class="card-text mt-2 ms-1 mb-1">
+                      Nuit à partir de 25 €
+                    </p>
+                    <div class="mb-3 ms-2">
+                      <i class="fa-solid fa-star text-primary"></i>
+                      <i class="fa-solid fa-star text-primary"></i>
+                      <i class="fa-solid fa-star text-primary"></i>
+                      <i class="fa-solid fa-star text-primary"></i>
+                      <i class="fa-solid fa-star star-off"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card mb-3">
+              <div class="row g-0">
+                <div class="col-5">
+                  <img
+                    class="img-pop"
+                    src="./img/marcus-loke-WQJvWU_HZFo-unsplash.jpg"
+                    alt=""
+                    style="
+                      width: 100%;
+                      height: 100%;
+                      max-width: 124px;
+                      object-fit: cover;
+                    "
+                  />
+                </div>
+                <div class="col-7">
+                  <div class="card-body">
+                    <h5 class="card-title mt-2 ms-1 mb-1">
+                      Auberge La Cannebière
+                    </h5>
+                    <p class="card-text mt-2 ms-1 mb-1">
+                      Nuit à partir de 25 €
+                    </p>
+                    <div class="mb-3 ms-2">
+                      <i class="fa-solid fa-star text-primary"></i>
+                      <i class="fa-solid fa-star text-primary"></i>
+                      <i class="fa-solid fa-star text-primary"></i>
+                      <i class="fa-solid fa-star text-primary"></i>
+                      <i class="fa-solid fa-star star-off"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- </div> -->
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
